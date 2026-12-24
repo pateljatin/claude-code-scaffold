@@ -99,7 +99,7 @@ for f in .env .env.local .env.staging .env.test .env.preview .env.production .en
     ok "denies reading $f" grep -qF "\"Read(./**/$f)\"" "$settings"
 done
 
-for rule in '*drop table*' '*drop database*' 'git push * +*' 'rm -Rf *' 'rm -f -r *' 'rm --recursive *'; do
+for rule in '*drop table*' '*drop database*' 'git push * +*' 'rm -Rf *' 'rm -f -r *' 'rm --recursive *' 'git -C * push --force*' 'git -C * push -f*' 'git -C * push * --force*' 'git -C * push * -f*' 'git -C * push * +*' 'git -C * reset --hard*'; do
     ok "asks for: $rule" grep -qF "\"Bash($rule)\"" "$settings"
 done
 ok "denies nested secrets folders" grep -qF '"Read(./**/secrets/**)"' "$settings"
