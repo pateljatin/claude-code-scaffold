@@ -1,0 +1,28 @@
+name: Template tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+
+      - name: Install into temporary folders and check the result
+        shell: bash
+        run: |
+          # Put the Bash 3.2 and BSD tools that ship with macOS ahead of any newer copies.
+          if [[ "$RUNNER_OS" == macOS ]]; then export PATH="/bin:/usr/bin:$PATH"; fi
+          bash --version | head -n 1
+          bash tests/test.sh

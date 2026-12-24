@@ -1,18 +1,19 @@
-# Claude Code: track commands/agents/hooks, ignore local-only state
+# Claude Code: track hooks and skills, ignore local-only state
 .claude/settings.local.json
 .claude/worktrees/
-.claude/shell-snapshots/
+CLAUDE.local.md
 
-# Scaffold prompt (not for end users)
-PROMPT.md
-
-# Dev/preview artifacts
+# Dev and preview artifacts
 .playwright-mcp/
-*.png
 
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.mobileprovision
 
 node_modules/
 .venv/
@@ -30,3 +31,6 @@ logs/
 
 .DS_Store
 Thumbs.db
+
+# Local notes, never published
+PROMPT.md
