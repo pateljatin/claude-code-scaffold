@@ -33,7 +33,7 @@ Setting up Claude Code well takes time. You need permission rules that stop risk
 ```powershell
 git clone https://github.com/pateljatin/claude-code-scaffold
 cd claude-code-scaffold
-.\setup.ps1 -Target C:\path\to\your-project
+powershell -ExecutionPolicy Bypass -File .\setup.ps1 -Target C:\path\to\your-project
 ```
 
 **Mac / Linux:**

@@ -7,8 +7,8 @@ $changedFiles = & git diff --name-only --relative HEAD 2>$null
 $warnings = @()
 
 foreach ($file in $changedFiles) {
-    if (-not (Test-Path $file)) { continue }
-    $content = Get-Content $file -Raw -ErrorAction SilentlyContinue
+    if (-not (Test-Path -LiteralPath $file)) { continue }
+    $content = Get-Content -LiteralPath $file -Raw -ErrorAction SilentlyContinue
     if ($content -cmatch "TODO|FIXME|HACK") {
         $warnings += $file
     }

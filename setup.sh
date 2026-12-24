@@ -87,7 +87,7 @@ for mapping in "${FILES[@]}"; do
 done
 
 # The template settings run the PowerShell hooks. Point them at the bash versions.
-sed 's|powershell -NonInteractive -File \(.*\)\.ps1|bash \1.sh|' \
+sed 's|powershell .*-File \(.*\)\.ps1|bash \1.sh|' \
     "$SCAFFOLD_ROOT/.claude/settings.json" > "$TARGET/.claude/settings.json"
 chmod +x "$TARGET"/.claude/hooks/*.sh
 
