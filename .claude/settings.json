@@ -1,16 +1,11 @@
 {
-  "env": {
-    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "400000"
-  },
-  "autoCompactEnabled": true,
-  "effortLevel": "medium",
-  "skipWorkflowUsageWarning": true,
   "permissions": {
     "ask": [
       "Bash(rm -r *)",
       "Bash(rm -rf *)",
       "Bash(rm -fr *)",
       "PowerShell(Remove-Item * -Recurse*)",
+      "PowerShell(Remove-Item -Recurse*)",
       "Bash(git push --force*)",
       "Bash(git push -f*)",
       "Bash(git push * --force*)",
@@ -19,16 +14,31 @@
       "Bash(git clean *)",
       "Bash(git branch -D *)",
       "Bash(*DROP TABLE*)",
-      "Bash(*DROP DATABASE*)"
+      "Bash(*DROP DATABASE*)",
+      "PowerShell(git push --force*)",
+      "PowerShell(git push -f*)",
+      "PowerShell(git push * --force*)",
+      "PowerShell(git push * -f*)",
+      "PowerShell(git reset --hard*)",
+      "PowerShell(git clean *)",
+      "PowerShell(git branch -D *)",
+      "PowerShell(*DROP TABLE*)",
+      "PowerShell(*DROP DATABASE*)"
     ],
     "deny": [
       "Read(./**/.env)",
       "Read(./**/.env.local)",
       "Read(./**/.env.*.local)",
       "Read(./**/.env.development)",
+      "Read(./**/.env.preview)",
       "Read(./**/.env.production)",
+      "Read(./**/.env.staging)",
+      "Read(./**/.env.test)",
       "Read(./**/*.pem)",
       "Read(./**/*.key)",
+      "Read(./**/*.p8)",
+      "Read(./**/*.p12)",
+      "Read(./**/*.mobileprovision)",
       "Read(./secrets/**)"
     ]
   },
@@ -39,27 +49,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "powershell -NonInteractive -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PROJECT_DIR}/.claude/hooks/banned-word-check.ps1\""
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "powershell -NonInteractive -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PROJECT_DIR}/.claude/hooks/stop-baseline-check.ps1\""
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "powershell -NonInteractive -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PROJECT_DIR}/.claude/hooks/session-start-habits.ps1\""
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/banned-word-check.sh\""
           }
         ]
       }

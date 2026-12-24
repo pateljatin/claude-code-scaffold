@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Apply the claude-code-scaffold templates to an existing project directory.
+# Apply the claude-code-scaffold templates to a project directory. Existing files are kept.
 # Usage: ./setup.sh [target-directory]
 set -euo pipefail
 
@@ -20,10 +20,8 @@ echo "claude-code-scaffold setup"
 echo ""
 
 PROJECT_NAME=$(prompt_required "Project name (e.g. my-app)")
-AUTHOR_NAME=$(prompt_required "Your name or handle")
 DESCRIPTION=$(prompt_required "One-line project description")
-STACK=$(prompt_required "Primary stack (e.g. Next.js, Python/FastAPI, Go)")
-GITHUB_USER=$(prompt_required "GitHub username")
+STACK=$(prompt_required "Primary stack (e.g. Next.js, Python, Swift and SwiftUI)")
 
 echo ""
 echo "Target directory: $TARGET"
@@ -33,89 +31,76 @@ if [[ ! "$confirm" =~ ^[yY]$ ]]; then
     exit 0
 fi
 
-mkdir -p \
-    "$TARGET/.claude/hooks" \
-    "$TARGET/.claude/commands" \
-    "$TARGET/.claude/agents" \
-    "$TARGET/.github/workflows" \
-    "$TARGET/docs/claude"
+mkdir -p "$TARGET"
 
 # Answers such as Python/FastAPI contain characters that are special to sed
 escape_sed() {
     printf '%s' "$1" | sed 's/[&/\]/\\&/g'
 }
 
-substitute() {
-    local src="$1"
-    local dst="$2"
-    sed \
-        -e "s/YOUR_PROJECT/$(escape_sed "$PROJECT_NAME")/g" \
-        -e "s/YOUR_AUTHOR/$(escape_sed "$AUTHOR_NAME")/g" \
-        -e "s/YOUR_DESCRIPTION/$(escape_sed "$DESCRIPTION")/g" \
-        -e "s/YOUR_STACK/$(escape_sed "$STACK")/g" \
-        -e "s/YOUR_GITHUB_USERNAME/$(escape_sed "$GITHUB_USER")/g" \
-        "$src" > "$dst"
-    echo "  wrote ${dst#$TARGET/}"
-}
-
 FILES=(
-    "CLAUDE.md:CLAUDE.md"
-    ".claude/settings.json:.claude/settings.json"
-    ".claude/hooks/banned-word-check.sh:.claude/hooks/banned-word-check.sh"
-    ".claude/hooks/stop-baseline-check.sh:.claude/hooks/stop-baseline-check.sh"
-    ".claude/hooks/session-start-habits.sh:.claude/hooks/session-start-habits.sh"
-    ".claude/commands/scaffold.md:.claude/commands/scaffold.md"
-    ".claude/commands/new-feature.md:.claude/commands/new-feature.md"
-    ".claude/commands/post-merge.md:.claude/commands/post-merge.md"
-    ".claude/commands/commit-push-pr.md:.claude/commands/commit-push-pr.md"
-    ".claude/commands/go.md:.claude/commands/go.md"
-    ".claude/agents/verify-app.md:.claude/agents/verify-app.md"
-    ".claude/agents/security-reviewer.md:.claude/agents/security-reviewer.md"
-    ".claude/agents/test-writer.md:.claude/agents/test-writer.md"
-    ".github/workflows/claude-pr-assistant.yml:.github/workflows/claude-pr-assistant.yml"
-    "docs/claude/project-context.md:docs/claude/project-context.md"
-    "docs/claude/architecture.md:docs/claude/architecture.md"
-    "docs/claude/db-patterns.md:docs/claude/db-patterns.md"
-    "docs/claude/security.md:docs/claude/security.md"
-    "docs/claude/spec-rules.md:docs/claude/spec-rules.md"
+    "CLAUDE.md"
+    ".claude/settings.json"
+    ".claude/hooks/banned-word-check.sh"
+    ".claude/skills/verify/SKILL.md"
+    ".claude/skills/next/SKILL.md"
+    ".github/workflows/claude-pr-assistant.yml"
 )
 
-for mapping in "${FILES[@]}"; do
-    src="${mapping%%:*}"
-    dst="${mapping##*:}"
-    substitute "$SCAFFOLD_ROOT/$src" "$TARGET/$dst"
+WRITTEN=()
+for file in "${FILES[@]}"; do
+    if [[ -e "$TARGET/$file" ]]; then
+        echo "  kept your $file"
+        continue
+    fi
+    mkdir -p "$(dirname "$TARGET/$file")"
+    sed \
+        -e "s/YOUR_PROJECT/$(escape_sed "$PROJECT_NAME")/g" \
+        -e "s/YOUR_DESCRIPTION/$(escape_sed "$DESCRIPTION")/g" \
+        -e "s/YOUR_STACK/$(escape_sed "$STACK")/g" \
+        "$SCAFFOLD_ROOT/$file" > "$TARGET/$file"
+    WRITTEN+=("$file")
+    echo "  wrote $file"
 done
 
-# The template settings run the PowerShell hooks. Point them at the bash versions.
-sed 's|powershell .*-File \(.*\)\.ps1|bash \1.sh|' \
-    "$SCAFFOLD_ROOT/.claude/settings.json" > "$TARGET/.claude/settings.json"
-chmod +x "$TARGET"/.claude/hooks/*.sh
+add_lines() {
+    local file="$TARGET/$1" line added=0
+    shift
+    touch "$file"
+    [[ -s "$file" && -n "$(tail -c1 "$file")" ]] && echo >> "$file"
+    for line in "$@"; do
+        if ! tr -d '\r' < "$file" | grep -qxF -- "$line"; then
+            echo "$line" >> "$file"
+            added=1
+        fi
+    done
+    [[ $added == 1 ]] && echo "  updated ${file#$TARGET/}"
+    return 0
+}
 
-# Append Claude-specific ignores to .gitignore if not already present
-GITIGNORE="$TARGET/.gitignore"
-APPEND_BLOCK="
-# Claude Code (added by scaffold)
-.claude/settings.local.json
-.claude/worktrees/
-.claude/shell-snapshots/"
+add_lines .gitignore '.env' '.env.*' '!.env.example' '*.pem' '*.key' '*.p8' '*.p12' '*.mobileprovision' \
+    '.claude/settings.local.json' '.claude/worktrees/' 'CLAUDE.local.md' 'xcuserdata/' 'DerivedData/' '.DS_Store'
+add_lines .gitattributes '*.sh text eol=lf'
 
-if [[ -f "$GITIGNORE" ]]; then
-    if ! grep -q "settings\.local\.json" "$GITIGNORE"; then
-        echo "$APPEND_BLOCK" >> "$GITIGNORE"
-        echo "  appended Claude entries to .gitignore"
-    fi
-else
-    echo "$APPEND_BLOCK" > "$GITIGNORE"
-    echo "  wrote .gitignore"
+if ! grep -qs 'banned-word-check.sh' "$TARGET/.claude/settings.json"; then
+    echo ""
+    echo "Your settings.json was kept, so the hook and permission rules are not active."
+    echo "Copy what you want from $SCAFFOLD_ROOT/.claude/settings.json"
 fi
 
 echo ""
 echo "Scaffold applied."
 
-read -rp "Create GitHub repo '$GITHUB_USER/$PROJECT_NAME' now? [y/N] " create_repo
-if [[ "$create_repo" =~ ^[yY]$ ]]; then
-    gh repo create "$GITHUB_USER/$PROJECT_NAME" --public --source "$TARGET" --remote origin --push
+if ! git -C "$TARGET" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    read -rp "Create a private GitHub repo '$PROJECT_NAME' now? [y/N] " create_repo
+    if [[ "$create_repo" =~ ^[yY]$ ]]; then
+        git -C "$TARGET" init -q
+        git -C "$TARGET" add -- .gitignore .gitattributes ${WRITTEN[@]+"${WRITTEN[@]}"}
+        git -C "$TARGET" commit -qm "Add Claude Code setup"
+        gh repo create "$PROJECT_NAME" --private --source "$TARGET" --remote origin --push
+    fi
 fi
 
 echo ""
-echo "Next: open Claude Code in $TARGET and run /scaffold to finish configuration."
+echo "Next: open Claude Code in $TARGET. For the PR assistant, run 'claude setup-token',"
+echo "then 'gh secret set CLAUDE_CODE_OAUTH_TOKEN' in the project."

@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
-# PreToolUse hook for Write and Edit. The PowerShell version is banned-word-check.ps1.
-# Works on the raw JSON, so it needs no jq.
+# PreToolUse hook for Write and Edit. Works on the raw JSON, so it needs no jq.
 
 input=$(cat)
+
+# Only prose is checked. CLAUDE.md and .claude/ list the words, so they are exempt.
+path=$(printf '%s' "$input" | sed -nE 's/.*"file_path"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p' | head -n 1)
+path="${path//\\\\//}"
+shopt -s nocasematch
+[[ "$path" == *.md || "$path" == *.mdx || "$path" == *.txt || "$path" == *.html ]] || exit 0
+[[ "/$path" == */CLAUDE.md || "/$path" == */.claude/* ]] && exit 0
+
 text="${input#*\"tool_input\"}"
 # Only the new text counts, so an edit can still remove a banned word.
 text=$(printf '%s' "$text" | sed -E 's/"(old_string|file_path)"[[:space:]]*:[[:space:]]*"([^"\\]|\\.)*"//g')

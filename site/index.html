@@ -216,6 +216,7 @@
 
     .terminal-body {
       padding: 1.25rem 1.25rem 0.5rem;
+      white-space: pre-line;
       line-height: 2;
     }
 
@@ -578,7 +579,7 @@
       <li><a href="#includes">Includes</a></li>
       <li><a href="#benefits">Benefits</a></li>
       <li><a href="#hooks">Hooks</a></li>
-      <li><a href="#commands">Commands</a></li>
+      <li><a href="#skills">Skills</a></li>
       <li><a href="#install">Install</a></li>
       <li><a href="https://github.com/pateljatin/claude-code-scaffold" class="nav-gh">&#9679; GitHub</a></li>
     </ul>
@@ -593,9 +594,9 @@
       <div class="hero-eyebrow">GitHub template</div>
       <h1>Bootstrap <em>Claude Code</em><br>for any project</h1>
       <p class="hero-sub">
-        Hooks, slash commands, sub-agents, a hardened PR assistant,
-        and a pre-filled CLAUDE.md. Configured in one interactive
-        command inside Claude Code.
+        A short CLAUDE.md, permission rules, a writing check, two skills,
+        and a locked-down PR assistant, on Windows and Mac.
+        Only what Claude Code does not already do.
       </p>
       <div class="hero-cta">
         <a href="#install" class="btn-primary">Get started</a>
@@ -614,33 +615,22 @@
       <div class="terminal-body">
 <span class="t-prompt">&gt;</span> <span class="t-cmd">/scaffold</span>
 
-<span class="t-q">What is your project name?</span>
+<span class="t-q">Project name?</span>
 <span class="t-a">my-app</span>
 
-<span class="t-q">Your name or handle?</span>
-<span class="t-a">jatin</span>
-
 <span class="t-q">One-line description?</span>
-<span class="t-a">Real-time dashboard for...</span>
+<span class="t-a">Habit tracker for iPhone</span>
 
 <span class="t-q">Primary stack?</span>
-<span class="t-a">Next.js</span>
+<span class="t-a">Swift, SwiftUI</span>
 
-<span class="t-q">GitHub username?</span>
-<span class="t-a">pateljatin</span>
-
-<span class="t-ok">&#10003;</span> <span class="t-dim">Wrote .claude/settings.json</span>
-<span class="t-ok">&#10003;</span> <span class="t-dim">Wrote CLAUDE.md (38 lines)</span>
-<span class="t-ok">&#10003;</span> <span class="t-dim">Wrote 5 hooks, 5 commands, 3 agents</span>
-<span class="t-ok">&#10003;</span> <span class="t-dim">Wrote docs/claude/ templates</span>
-
-<span class="t-q">Create GitHub repo? [y/N]</span> <span class="t-a">y</span>
-<span class="t-ok">&#10003;</span> <span class="t-url">github.com/pateljatin/my-app</span>
+<span class="t-ok">&#10003;</span> <span class="t-dim">Filled in CLAUDE.md</span>
+<span class="t-ok">&#10003;</span> <span class="t-dim">Updated .gitignore for the stack</span>
+<span class="t-ok">&#10003;</span> <span class="t-dim">Removed template-only files</span>
       </div>
       <div class="terminal-statusbar">
         <span>my-app</span>
         <span class="sb-seg">main</span>
-        <span class="sb-seg">Sonnet 4.6</span>
       </div>
     </div>
 
@@ -652,64 +642,50 @@
 <!-- INCLUDES -->
 <div class="section-wrap" id="includes">
   <p class="section-label">What you get</p>
-  <h2>Everything wired, nothing magic</h2>
-  <p class="lead">Plain files. No runtime, no framework, no npm install. Clone, run one command, answer five questions.</p>
+  <h2>Small on purpose</h2>
+  <p class="lead">Plain files. No runtime, no framework, no npm install.</p>
 
   <div class="checklist">
     <div class="check-item">
       <span class="check-icon">&#10003;</span>
       <div>
-        <strong>3 lifecycle hooks</strong>
-        <span>PreToolUse, Stop, UserPromptSubmit. Each has a PowerShell and a bash version</span>
+        <strong>Short CLAUDE.md</strong>
+        <span>What the project is, its commands, and your rules</span>
       </div>
     </div>
     <div class="check-item">
       <span class="check-icon">&#10003;</span>
       <div>
-        <strong>5 slash commands</strong>
-        <span>/scaffold, /new-feature, /post-merge, /commit-push-pr, /go — consistent workflows on every project</span>
+        <strong>Permission rules</strong>
+        <span>Ask before risky commands, never read secrets</span>
       </div>
     </div>
     <div class="check-item">
       <span class="check-icon">&#10003;</span>
       <div>
-        <strong>3 sub-agents</strong>
-        <span>verify-app, security-reviewer, test-writer — scoped context, minimal tools, focused output</span>
+        <strong>One hook</strong>
+        <span>Checks writing in prose files, not code</span>
       </div>
     </div>
     <div class="check-item">
       <span class="check-icon">&#10003;</span>
       <div>
-        <strong>Hardened PR assistant</strong>
-        <span>SHA-pinned actions, author association guard, fork protection, injection-safe comment handling</span>
+        <strong>Two skills</strong>
+        <span>verify shows that a change works, next recommends what to do</span>
       </div>
     </div>
     <div class="check-item">
       <span class="check-icon">&#10003;</span>
       <div>
-        <strong>CLAUDE.md under 100 lines</strong>
-        <span>Reference content lives in docs/claude/ loaded via @import — main file stays readable</span>
+        <strong>PR assistant</strong>
+        <span>Comment @.claude on a pull request</span>
       </div>
     </div>
     <div class="check-item">
       <span class="check-icon">&#10003;</span>
       <div>
-        <strong>5 doc templates</strong>
-        <span>architecture, db-patterns, security, spec-rules, project-context — fill the blanks, not the structure</span>
-      </div>
-    </div>
-    <div class="check-item">
-      <span class="check-icon">&#10003;</span>
-      <div>
-        <strong>Interactive /scaffold command</strong>
-        <span>Five questions inside Claude Code, all files written, GitHub repo optionally created</span>
-      </div>
-    </div>
-    <div class="check-item">
-      <span class="check-icon">&#10003;</span>
-      <div>
-        <strong>setup.ps1 + setup.sh</strong>
-        <span>Same five questions for non-Claude-Code setups and CI pipelines</span>
+        <strong>setup.ps1 and setup.sh</strong>
+        <span>Add the setup to a project without overwriting your files</span>
       </div>
     </div>
   </div>
@@ -722,38 +698,38 @@
   <div class="section-wrap">
     <p class="section-label">Why it matters</p>
     <h2>What you actually gain</h2>
-    <p class="lead">Each benefit maps directly to a specific file. These are not features — they are problems that bite without them.</p>
+    <p class="lead">Each benefit maps directly to a specific file. These are problems that bite without them.</p>
 
     <div class="benefit-grid">
       <div class="benefit-card">
-        <span class="b-icon">&#128200;</span>
+        <span class="b-icon">&#128274;</span>
         <h3>Secrets stay unread</h3>
-        <p>Deny rules in <code>.claude/settings.json</code> keep Claude's file tools out of <code>.env</code> files, private keys, and <code>secrets/</code>.</p>
-      </div>
-      <div class="benefit-card">
-        <span class="b-icon">&#128181;</span>
-        <h3>Works on Windows and Mac</h3>
-        <p>Every hook ships as PowerShell and bash. The setup script for your system installs the right one.</p>
-      </div>
-      <div class="benefit-card">
-        <span class="b-icon">&#128683;</span>
-        <h3>Standards enforced at write time</h3>
-        <p>The PreToolUse hook blocks banned phrases ("AI-powered," "leverage," "seamless") and em-dashes before they hit a file — not after a manual review catches them.</p>
+        <p>Deny rules keep Claude away from <code>.env</code> files, private keys, Apple signing files, and <code>secrets/</code>.</p>
       </div>
       <div class="benefit-card">
         <span class="b-icon">&#128737;</span>
         <h3>Risky commands ask first</h3>
-        <p>Ask rules make Claude stop for your approval before <code>rm -rf</code>, <code>DROP TABLE</code>, or <code>git push --force</code>.</p>
+        <p>In both the Bash and PowerShell tools, before <code>rm -rf</code>, <code>DROP TABLE</code>, or <code>git push --force</code>.</p>
       </div>
       <div class="benefit-card">
-        <span class="b-icon">&#9881;</span>
-        <h3>Repeatable workflows</h3>
-        <p>Slash commands make commit, PR, post-merge, and feature planning identical every time — same steps, same checks, same output, regardless of who runs them.</p>
+        <span class="b-icon">&#128187;</span>
+        <h3>Windows and Mac</h3>
+        <p>One bash hook for both. The tests run on macOS and Windows for every pull request.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="b-icon">&#128241;</span>
+        <h3>Ready for iOS</h3>
+        <p>The verify skill covers <code>xcodebuild</code> and the Simulator.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="b-icon">&#9997;</span>
+        <h3>Writing rules enforced</h3>
+        <p>Banned words and em-dashes are stopped before they reach a document.</p>
       </div>
       <div class="benefit-card">
         <span class="b-icon">&#128272;</span>
-        <h3>PR assistant that can't be hijacked</h3>
-        <p>Comment content is written via env var, never shell-interpolated. Author association and fork checks block unauthorized triggers before Claude ever runs.</p>
+        <h3>Locked-down PR assistant</h3>
+        <p>Author and fork checks run first, and the job cannot push.</p>
       </div>
     </div>
   </div>
@@ -764,8 +740,8 @@
 <!-- HOOKS -->
 <div class="section-wrap" id="hooks">
   <p class="section-label">Architecture</p>
-  <h2>Hook lifecycle</h2>
-  <p class="lead">Three hooks, each with a PowerShell and a bash version.</p>
+  <h2>One hook</h2>
+  <p class="lead">It runs before Claude writes or edits a file.</p>
 
   <div class="diagram-terminal">
     <div class="terminal-bar">
@@ -774,82 +750,38 @@
       <span class="tl tl-g"></span>
       <span class="terminal-title">.claude/hooks/</span>
     </div>
-    <div class="diagram-body"><span class="d-event">UserPromptSubmit</span>                       <span class="d-event">PreToolUse</span>
-<span class="d-arrow">      |</span>                                        <span class="d-arrow">|</span>
-<span class="d-arrow">      v</span>                                        <span class="d-arrow">v</span>
-<span class="d-hook">session-start-habits</span>                  <span class="d-hook">banned-word-check</span>
-<span class="d-note">  fires once per session                 checks Write and Edit for banned phrases</span>
-<span class="d-note">  adds habits reminder                   denies the write with a reason</span>
-
-<span class="d-event">Stop</span>
+    <div class="diagram-body"><span class="d-event">PreToolUse</span> <span class="d-note">(Write, Edit)</span>
 <span class="d-arrow">      |</span>
 <span class="d-arrow">      v</span>
-<span class="d-hook">stop-baseline-check</span>
-<span class="d-note">  scans changed files for TODO/FIXME</span>
-<span class="d-note">  warns you when Claude finishes</span></div>
+<span class="d-hook">banned-word-check</span>
+<span class="d-note">  checks .md, .mdx, .txt, and .html</span>
+<span class="d-note">  denies the write with a reason</span></div>
   </div>
 </div>
 
 <hr class="divider">
 
-<!-- COMMANDS -->
-<div class="section-wrap" id="commands">
-  <p class="section-label">Slash commands</p>
-  <h2>Built-in workflows</h2>
-  <p class="lead">Each command is a markdown file in <code style="font-family:var(--mono);font-size:0.85rem;color:var(--accent);">.claude/commands/</code>. Add your own for project-specific workflows.</p>
+<!-- SKILLS -->
+<div class="section-wrap" id="skills">
+  <p class="section-label">Skills</p>
+  <h2>Three skills, the rest is built in</h2>
+  <p class="lead">For planning, review, and shipping, use plan mode, /code-review, /security-review, and /ship.</p>
 
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <thead><tr><th>Skill</th><th>What it does</th></tr></thead>
       <tbody>
         <tr>
           <td>/scaffold</td>
-          <td><strong>Interactive setup.</strong> Five questions inside Claude Code. Writes every configured file, offers to create the GitHub repo.</td>
+          <td><strong>Run once.</strong> Fills in a new project made from the template.</td>
         </tr>
         <tr>
-          <td>/new-feature</td>
-          <td><strong>Plan before coding.</strong> Identifies files, approach, and risks. No code until approved. <span class="tag">planning only</span></td>
+          <td>verify</td>
+          <td><strong>Show that it works.</strong> Build, test, run, and report with evidence.</td>
         </tr>
         <tr>
-          <td>/post-merge</td>
-          <td><strong>Post-merge checklist.</strong> Pull, delete branch, run tests, check deps, update docs. Fails loud if tests are red. <span class="tag">planning only</span></td>
-        </tr>
-        <tr>
-          <td>/commit-push-pr</td>
-          <td><strong>Ship a change.</strong> Runs tests, stages, commits with a well-formed message, pushes, opens PR with <code style="font-family:var(--mono);font-size:0.8rem;">gh pr create</code>.</td>
-        </tr>
-        <tr>
-          <td>/go</td>
-          <td><strong>Pick up the next task.</strong> Checks branch, open PRs, active goal, says the plan, waits for confirmation.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<hr class="divider">
-
-<!-- AGENTS -->
-<div class="section-wrap">
-  <p class="section-label">Sub-agents</p>
-  <h2>Specialists on demand</h2>
-  <p class="lead">Defined in <code style="font-family:var(--mono);font-size:0.85rem;color:var(--accent);">.claude/agents/</code>. Spawned with scoped context and minimal tool permissions.</p>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Agent</th><th>Purpose</th></tr></thead>
-      <tbody>
-        <tr>
-          <td>verify-app</td>
-          <td><strong>Run and confirm.</strong> Starts the app, navigates to the relevant flow, checks for console errors and regressions, returns pass/fail with evidence.</td>
-        </tr>
-        <tr>
-          <td>security-reviewer</td>
-          <td><strong>Review before merge.</strong> Checks diffs for injection, hardcoded secrets, missing auth, path traversal, and known vulnerable dependencies.</td>
-        </tr>
-        <tr>
-          <td>test-writer</td>
-          <td><strong>Fill coverage gaps.</strong> Reads the module, matches existing test conventions, writes tests for happy path and edge cases, runs them, reports results.</td>
+          <td>next</td>
+          <td><strong>What now?</strong> One next step, one chore to automate, one gap.</td>
         </tr>
       </tbody>
     </table>
@@ -882,15 +814,15 @@
     <div class="step">
       <span class="step-num">3</span>
       <div>
-        <strong>Answer five questions</strong>
-        <span>Project name, your name, description, stack, GitHub username. Claude writes every configured file.</span>
+        <strong>Answer three questions</strong>
+        <span>Project name, description, and stack.</span>
       </div>
     </div>
     <div class="step">
       <span class="step-num">4</span>
       <div>
-        <strong>Optionally create the GitHub repo</strong>
-        <span>Claude offers to run <code>gh repo create</code> at the end.</span>
+        <strong>Clean up</strong>
+        <span>Claude removes the files only the template needs, after you agree.</span>
       </div>
     </div>
   </div>

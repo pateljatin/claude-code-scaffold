@@ -1,28 +1,28 @@
 # YOUR_PROJECT
 
-@docs/claude/project-context.md
-@docs/claude/architecture.md
-@docs/claude/spec-rules.md
+YOUR_DESCRIPTION
 
-## Session Commands
+Stack: YOUR_STACK
 
-- `/btw` — side question that never enters conversation history
-- `/rewind` — restore to any checkpoint; prefer over correcting Claude twice
-- `/dream` — run at session end to consolidate memory and remove stale entries
-- `/goal` — set a measurable completion condition; Claude keeps working until it holds
+## Commands
 
-## Token Hygiene
+How to run, test, and build. Run `/init` to have Claude fill this in once there is code.
 
-- Suggest `/clear` when switching to an unrelated task
-- Suggest `/compact` when context approaches 70%
-- One task per conversation
+## Rules
 
-## Code Principles
+- Writing: no em-dashes. No "AI-powered," "leverage," "seamless," "robust," "revolutionary," "transformative," or "ecosystem." Oxford comma, US English.
+- Code: no comments unless the why is not obvious. No scope creep. No half-implementations.
+- Git: use a branch for anything non-trivial. Write meaningful commit messages. No Co-Authored-By Claude lines.
+- Secrets: keep them out of git. Never open `.env` files or print a key.
 
-No comments unless the WHY is non-obvious. No error handling for impossible cases. No scope creep. YAGNI. No half-implementations.
+## Checking work
 
-No em-dashes. No "AI-powered," "leverage," "seamless," "robust," "revolutionary," "transformative," or "ecosystem." Oxford comma. US English.
+After a change, run the `verify` skill.
 
-## Compaction Preservation
+## Reference docs
 
-When compacting, preserve: modified files and their current state, current branch and open PRs, active goal, test commands and last result, failing test names, next planned action.
+List each doc here with when to read it, for example: `docs/architecture.md` before changing data flow. Do not use `@` imports, which load on every session.
+
+## Compaction
+
+When compacting, keep the modified files, the branch and open pull requests, the goal, the last test result, and the next step.
