@@ -68,6 +68,8 @@ check_new_project() { # installer
     ok "$1 hook allows clean prose"    allows "$p" notes.md '"content":"plain"'
     ok "$1 hook skips code files"      allows "$p" App.swift '"content":"let robust = true"'
     ok "$1 hook skips CLAUDE.md"       allows "$p" /x/CLAUDE.md '"content":"Never write: seamless"'
+    ok "$1 hook checks worktree files"  denies "$p" /x/.claude/worktrees/w/README.md '"content":"seamless"'
+    ok "$1 hook skips worktree skills"  allows "$p" /x/.claude/worktrees/w/.claude/skills/a.md '"content":"seamless"'
     ok "$1 hook skips .claude files"   allows "$p" 'C:\\x\\.claude\\skills\\a.md' '"content":"seamless"'
 }
 
@@ -93,13 +95,33 @@ settings="$ROOT/.claude/settings.json"
 while IFS= read -r rule; do
     ok "PowerShell asks for: $rule" grep -qF "\"PowerShell($rule)\"" "$settings"
 done < <(sed -nE 's/.*"Bash\(((git |\*DROP)[^)]*)\)".*/\1/p' "$settings")
-for f in .env .env.local .env.staging .env.test .env.preview .env.production '*.p8' '*.p12'; do
+for f in .env .env.local .env.staging .env.test .env.preview .env.production .env.prod .env.dev .env.stage .env.backup .envrc '*.p8' '*.p12'; do
     ok "denies reading $f" grep -qF "\"Read(./**/$f)\"" "$settings"
 done
 
+for rule in '*drop table*' '*drop database*' 'git push * +*' 'rm -Rf *' 'rm -f -r *' 'rm --recursive *'; do
+    ok "asks for: $rule" grep -qF "\"Bash($rule)\"" "$settings"
+done
+ok "denies nested secrets folders" grep -qF '"Read(./**/secrets/**)"' "$settings"
+workflow="$ROOT/.github/workflows/claude-pr-assistant.yml"
+ok "assistant cannot post comments itself" not grep -q 'allowedTools.*gh pr comment' "$workflow"
+ok "assistant checkout keeps no token"     grep -q 'persist-credentials: false' "$workflow"
+
+check_env_example() { # installer
+    local p="$TMP/example-$1"
+    mkdir -p "$p"
+    git -C "$p" init -q
+    printf '!.env.example\n' > "$p/.gitignore"
+    "$1" "$p" n
+    ok "$1 keeps .env.example tracked" not git -C "$p" check-ignore -q .env.example
+    ok "$1 still ignores .env"         git -C "$p" check-ignore -q .env
+}
+
+check_env_example install_sh
 check_new_project install_sh
 check_existing_project install_sh
 if command -v powershell >/dev/null 2>&1 && command -v cygpath >/dev/null 2>&1; then
+    check_env_example install_ps1
     check_new_project install_ps1
     check_existing_project install_ps1
 fi

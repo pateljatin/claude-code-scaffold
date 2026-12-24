@@ -6,6 +6,8 @@ input=$(cat)
 # Only prose is checked. CLAUDE.md and .claude/ list the words, so they are exempt.
 path=$(printf '%s' "$input" | sed -nE 's/.*"file_path"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p' | head -n 1)
 path="${path//\\\\//}"
+# A worktree lives under .claude/, so judge its files by their path inside it.
+path=$(printf '%s' "$path" | sed -E 's|.*\.claude/worktrees/[^/]+/||')
 shopt -s nocasematch
 [[ "$path" == *.md || "$path" == *.mdx || "$path" == *.txt || "$path" == *.html ]] || exit 0
 [[ "/$path" == */CLAUDE.md || "/$path" == */.claude/* ]] && exit 0

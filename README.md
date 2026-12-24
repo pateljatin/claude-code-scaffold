@@ -88,6 +88,7 @@ Comment `@.claude` on a pull request. It reads the code and answers in a comment
 - Only an OWNER, MEMBER, or COLLABORATOR can trigger it
 - Fork pull requests are blocked
 - The comment is passed through a file, never put into a shell command
+- Claude writes its reply to a file and a separate step posts it, so it cannot attach other files
 - Actions are pinned to commit SHAs
 
 **Required:** the workflow signs in with your Claude subscription. Run `claude setup-token`, then `gh secret set CLAUDE_CODE_OAUTH_TOKEN` and paste the token when asked. The token lasts one year.

@@ -67,8 +67,8 @@ function Add-Lines([string]$Name, [string[]]$Lines) {
     $existing = $text -split "`r?`n"
     $missing = @($Lines | Where-Object { $existing -cnotcontains $_ })
     if ($missing.Count -eq 0) { return }
-    if ($text -and -not $text.EndsWith("`n")) { $text += "`n" }
-    [System.IO.File]::WriteAllText($path, $text + ($missing -join "`n") + "`n", $utf8)
+    # Added lines go first, so your own lines, including "!" exceptions, still win.
+    [System.IO.File]::WriteAllText($path, ($missing -join "`n") + "`n" + $text, $utf8)
     Write-Host "  updated $Name"
 }
 
@@ -93,6 +93,10 @@ if ($LASTEXITCODE -ne 0) {
         git -C $Target init -q
         git -C $Target add -- .gitignore .gitattributes @written
         git -C $Target commit -qm "Add Claude Code setup"
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "The commit failed, so no GitHub repo was created. Fix it and run gh repo create."
+            exit 1
+        }
         gh repo create $projectName --private --source $Target --remote origin --push
     }
 }

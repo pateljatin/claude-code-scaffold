@@ -67,14 +67,18 @@ add_lines() {
     local file="$TARGET/$1" line added=0
     shift
     touch "$file"
-    [[ -s "$file" && -n "$(tail -c1 "$file")" ]] && echo >> "$file"
+    # Added lines go first, so your own lines, including "!" exceptions, still win.
     for line in "$@"; do
         if ! tr -d '\r' < "$file" | grep -qxF -- "$line"; then
-            echo "$line" >> "$file"
+            echo "$line" >> "$file.new"
             added=1
         fi
     done
-    [[ $added == 1 ]] && echo "  updated ${file#$TARGET/}"
+    if [[ $added == 1 ]]; then
+        cat "$file" >> "$file.new"
+        mv "$file.new" "$file"
+        echo "  updated ${file#$TARGET/}"
+    fi
     return 0
 }
 
