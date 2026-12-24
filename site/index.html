@@ -659,8 +659,8 @@
     <div class="check-item">
       <span class="check-icon">&#10003;</span>
       <div>
-        <strong>5 lifecycle hooks</strong>
-        <span>PostCompact, PreToolUse, Stop, PermissionRequest, UserPromptSubmit — each wired to a focused PowerShell script</span>
+        <strong>3 lifecycle hooks</strong>
+        <span>PreToolUse, Stop, UserPromptSubmit. Each has a PowerShell and a bash version</span>
       </div>
     </div>
     <div class="check-item">
@@ -727,13 +727,13 @@
     <div class="benefit-grid">
       <div class="benefit-card">
         <span class="b-icon">&#128200;</span>
-        <h3>Context survives compaction</h3>
-        <p>When Claude compacts a long conversation, the PostCompact hook reinjects your project facts from <code>.claude/context.md</code>. Claude never forgets what it's working on.</p>
+        <h3>Secrets stay unread</h3>
+        <p>Deny rules in <code>.claude/settings.json</code> keep Claude's file tools out of <code>.env</code> files, private keys, and <code>secrets/</code>.</p>
       </div>
       <div class="benefit-card">
         <span class="b-icon">&#128181;</span>
-        <h3>Right model, right cost</h3>
-        <p>A mandatory model+effort rule means Haiku handles grep, Sonnet handles features, and Opus is reserved for architecture. No silent Opus runs on trivial edits.</p>
+        <h3>Works on Windows and Mac</h3>
+        <p>Every hook ships as PowerShell and bash. The setup script for your system installs the right one.</p>
       </div>
       <div class="benefit-card">
         <span class="b-icon">&#128683;</span>
@@ -742,8 +742,8 @@
       </div>
       <div class="benefit-card">
         <span class="b-icon">&#128737;</span>
-        <h3>Dangerous operations blocked</h3>
-        <p>The PermissionRequest hook auto-allows <code>Read</code>, <code>Glob</code>, <code>Grep</code> and blocks <code>rm -rf</code>, <code>DROP TABLE</code>, <code>git push --force</code> before they can run.</p>
+        <h3>Risky commands ask first</h3>
+        <p>Ask rules make Claude stop for your approval before <code>rm -rf</code>, <code>DROP TABLE</code>, or <code>git push --force</code>.</p>
       </div>
       <div class="benefit-card">
         <span class="b-icon">&#9881;</span>
@@ -765,7 +765,7 @@
 <div class="section-wrap" id="hooks">
   <p class="section-label">Architecture</p>
   <h2>Hook lifecycle</h2>
-  <p class="lead">Five hooks, five scripts. Each is PowerShell with bash equivalents in comments.</p>
+  <p class="lead">Three hooks, each with a PowerShell and a bash version.</p>
 
   <div class="diagram-terminal">
     <div class="terminal-bar">
@@ -777,23 +777,16 @@
     <div class="diagram-body"><span class="d-event">UserPromptSubmit</span>                       <span class="d-event">PreToolUse</span>
 <span class="d-arrow">      |</span>                                        <span class="d-arrow">|</span>
 <span class="d-arrow">      v</span>                                        <span class="d-arrow">v</span>
-<span class="d-hook">session-start-habits.ps1</span>              <span class="d-hook">banned-word-check.ps1</span>
-<span class="d-note">  fires once per session                 checks every write for banned phrases</span>
-<span class="d-note">  prints habits reminder                 exit 2 = hard block</span>
+<span class="d-hook">session-start-habits</span>                  <span class="d-hook">banned-word-check</span>
+<span class="d-note">  fires once per session                 checks Write and Edit for banned phrases</span>
+<span class="d-note">  adds habits reminder                   denies the write with a reason</span>
 
-<span class="d-event">PostCompact</span>                                    <span class="d-event">Stop</span>
-<span class="d-arrow">      |</span>                                        <span class="d-arrow">|</span>
-<span class="d-arrow">      v</span>                                        <span class="d-arrow">v</span>
-<span class="d-hook">post-compact-reinject.ps1</span>             <span class="d-hook">stop-baseline-check.ps1</span>
-<span class="d-note">  reads .claude/context.md               scans changed files for TODO/FIXME</span>
-<span class="d-note">  outputs it back into context            warns before Claude signs off</span>
-
-<span class="d-event">PermissionRequest</span>
+<span class="d-event">Stop</span>
 <span class="d-arrow">      |</span>
 <span class="d-arrow">      v</span>
-<span class="d-hook">permission-request-router.ps1</span>
-<span class="d-note">  auto-allows: Read, Glob, Grep, LS</span>
-<span class="d-note">  blocks:      rm -rf  DROP TABLE  git push --force</span></div>
+<span class="d-hook">stop-baseline-check</span>
+<span class="d-note">  scans changed files for TODO/FIXME</span>
+<span class="d-note">  warns you when Claude finishes</span></div>
   </div>
 </div>
 
@@ -815,7 +808,7 @@
         </tr>
         <tr>
           <td>/new-feature</td>
-          <td><strong>Plan before coding.</strong> Identifies files, approach, risks, model+effort. No code until approved. <span class="tag">planning only</span></td>
+          <td><strong>Plan before coding.</strong> Identifies files, approach, and risks. No code until approved. <span class="tag">planning only</span></td>
         </tr>
         <tr>
           <td>/post-merge</td>
@@ -827,7 +820,7 @@
         </tr>
         <tr>
           <td>/go</td>
-          <td><strong>Pick up the next task.</strong> Checks branch, open PRs, active goal, proposes model+effort, waits for confirmation.</td>
+          <td><strong>Pick up the next task.</strong> Checks branch, open PRs, active goal, says the plan, waits for confirmation.</td>
         </tr>
       </tbody>
     </table>

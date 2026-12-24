@@ -11,6 +11,6 @@ Steps to follow:
 2. Identify all files that will be created or modified.
 3. Outline the implementation approach: data flow, component design, API shape, DB changes.
 4. Note risks, edge cases, and what must be tested.
-5. Estimate complexity and propose model+effort.
+5. Estimate complexity.
 
 Output a numbered plan. Wait for explicit user approval before writing any code.

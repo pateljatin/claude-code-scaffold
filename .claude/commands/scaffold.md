@@ -19,14 +19,7 @@ Once you have all five answers, do the following without asking for further conf
 3. In .github/workflows/claude-pr-assistant.yml: no substitution needed; the workflow uses repository context automatically.
 4. In site/index.html: replace `YOUR_GITHUB_USERNAME` with the GitHub username, `YOUR_PROJECT` with the project name, and `YOUR_AUTHOR` with the author name.
 5. Update docs/claude/project-context.md: fill in the description field with the one-line description and note the stack under "Key Constraints."
-6. Create a .claude/context.md file with this content:
-
-```
-Project: [project name]
-Author: [author name]
-Stack: [stack]
-Description: [description]
-```
+6. On Mac or Linux only: in .claude/settings.json, make each hook run its bash version. In every hook command, replace `powershell -NonInteractive -File` with `bash`, and `.ps1` with `.sh`. Leave everything else as it is.
 
 After writing all files, ask: "Want me to run `gh repo create [github-username]/[project-name] --public` to create the GitHub repo now?"
 

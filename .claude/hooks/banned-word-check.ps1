@@ -1,12 +1,13 @@
 param()
 
-# Bash equivalent: see inline comments
+# PreToolUse hook for Write and Edit. The bash version is banned-word-check.sh.
 
-$inputJson = [Console]::In.ReadToEnd()
-$inputData = $inputJson | ConvertFrom-Json -ErrorAction SilentlyContinue
+$stdin = New-Object System.IO.StreamReader([Console]::OpenStandardInput(), [System.Text.Encoding]::UTF8)
+$inputData = $stdin.ReadToEnd() | ConvertFrom-Json -ErrorAction SilentlyContinue
 
+$emDash = [string][char]0x2014
 $banned = @(
-    [char]0x2014,        # em-dash (U+2014)
+    $emDash,
     "AI-powered",
     "leverage",
     "seamless",
@@ -16,16 +17,20 @@ $banned = @(
     "ecosystem"
 )
 
-$text = ""
-if ($inputData.tool_input) {
-    $text = ($inputData.tool_input | ConvertTo-Json -Depth 10 -Compress)
-}
+# Only the new text counts, so an edit can still remove a banned word.
+$text = "$($inputData.tool_input.content)$($inputData.tool_input.new_string)"
 
 foreach ($word in $banned) {
     if ($text.Contains($word)) {
-        $response = @{ decision = "block"; reason = "Banned word or pattern detected: '$word'" } | ConvertTo-Json
-        Write-Output $response
-        exit 2
+        $label = if ($word -eq $emDash) { "em-dash" } else { $word }
+        @{
+            hookSpecificOutput = @{
+                hookEventName            = "PreToolUse"
+                permissionDecision       = "deny"
+                permissionDecisionReason = "Banned word or pattern: $label. Rephrase before writing."
+            }
+        } | ConvertTo-Json -Compress
+        exit 0
     }
 }
 

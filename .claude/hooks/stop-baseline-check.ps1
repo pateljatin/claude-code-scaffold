@@ -1,24 +1,21 @@
 param()
 
-# Bash equivalent:
-# git diff --name-only HEAD | xargs grep -l "TODO\|FIXME\|HACK" 2>/dev/null
+# Stop hook: warns about unresolved markers in changed files. The bash version is stop-baseline-check.sh.
+# Plain output from a Stop hook is not shown, so the warning goes in systemMessage.
 
-$inputJson = [Console]::In.ReadToEnd()
-
-$changedFiles = & git diff --name-only HEAD 2>$null
+$changedFiles = & git diff --name-only --relative HEAD 2>$null
 $warnings = @()
 
 foreach ($file in $changedFiles) {
     if (-not (Test-Path $file)) { continue }
     $content = Get-Content $file -Raw -ErrorAction SilentlyContinue
-    if ($content -match "TODO|FIXME|HACK") {
+    if ($content -cmatch "TODO|FIXME|HACK") {
         $warnings += $file
     }
 }
 
 if ($warnings.Count -gt 0) {
-    Write-Host "Unresolved markers in changed files:"
-    $warnings | ForEach-Object { Write-Host "  $_" }
+    @{ systemMessage = "Unresolved TODO, FIXME, or HACK in: $($warnings -join ', ')" } | ConvertTo-Json -Compress
 }
 
 exit 0

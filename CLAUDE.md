@@ -4,16 +4,6 @@
 @docs/claude/architecture.md
 @docs/claude/spec-rules.md
 
-## Model and Effort (mandatory for every task)
-
-| Complexity | Model | Effort |
-|---|---|---|
-| File reads, grep, config, simple edits | Haiku | medium |
-| Routine P0-P2 bugs, features | Sonnet | medium |
-| Architecture, security, planning | Sonnet high or Opus | — |
-
-Never silently use Opus or high effort. Propose and wait for confirmation.
-
 ## Session Commands
 
 - `/btw` — side question that never enters conversation history

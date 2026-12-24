@@ -1,0 +1,2 @@
+# Bash scripts break on Mac and Linux with CRLF line endings
+*.sh text eol=lf

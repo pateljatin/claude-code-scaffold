@@ -1,8 +1,6 @@
 param()
 
-# Bash equivalent:
-# STAMP="/tmp/claude-session-${SESSION_ID}.started"
-# [ -f "$STAMP" ] || { touch "$STAMP"; echo "...habits..."; }
+# UserPromptSubmit hook, prints once per session. The bash version is session-start-habits.sh.
 
 $inputJson = [Console]::In.ReadToEnd()
 $inputData = $inputJson | ConvertFrom-Json -ErrorAction SilentlyContinue
@@ -15,7 +13,6 @@ if (-not (Test-Path $stampFile)) {
 
     Write-Host @'
 Session habits:
-  - Propose model+effort before every task
   - Suggest /compact at 70% context
   - One task per conversation
   - /btw for side questions that shouldn't enter history

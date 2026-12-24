@@ -1,7 +1,7 @@
 ---
 name: test-writer
 description: Writes tests for a module or function that lacks coverage
-model: claude-sonnet-4-6
+model: sonnet
 tools:
   - Read
   - Glob

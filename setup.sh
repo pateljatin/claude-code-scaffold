@@ -40,28 +40,30 @@ mkdir -p \
     "$TARGET/.github/workflows" \
     "$TARGET/docs/claude"
 
+# Answers such as Python/FastAPI contain characters that are special to sed
+escape_sed() {
+    printf '%s' "$1" | sed 's/[&/\]/\\&/g'
+}
+
 substitute() {
     local src="$1"
     local dst="$2"
     sed \
-        -e "s/YOUR_PROJECT/$PROJECT_NAME/g" \
-        -e "s/YOUR_AUTHOR/$AUTHOR_NAME/g" \
-        -e "s/YOUR_DESCRIPTION/$DESCRIPTION/g" \
-        -e "s/YOUR_STACK/$STACK/g" \
-        -e "s/YOUR_GITHUB_USERNAME/$GITHUB_USER/g" \
+        -e "s/YOUR_PROJECT/$(escape_sed "$PROJECT_NAME")/g" \
+        -e "s/YOUR_AUTHOR/$(escape_sed "$AUTHOR_NAME")/g" \
+        -e "s/YOUR_DESCRIPTION/$(escape_sed "$DESCRIPTION")/g" \
+        -e "s/YOUR_STACK/$(escape_sed "$STACK")/g" \
+        -e "s/YOUR_GITHUB_USERNAME/$(escape_sed "$GITHUB_USER")/g" \
         "$src" > "$dst"
     echo "  wrote ${dst#$TARGET/}"
 }
 
 FILES=(
     "CLAUDE.md:CLAUDE.md"
-    ".claudeignore:.claudeignore"
     ".claude/settings.json:.claude/settings.json"
-    ".claude/hooks/post-compact-reinject.ps1:.claude/hooks/post-compact-reinject.ps1"
-    ".claude/hooks/banned-word-check.ps1:.claude/hooks/banned-word-check.ps1"
-    ".claude/hooks/stop-baseline-check.ps1:.claude/hooks/stop-baseline-check.ps1"
-    ".claude/hooks/permission-request-router.ps1:.claude/hooks/permission-request-router.ps1"
-    ".claude/hooks/session-start-habits.ps1:.claude/hooks/session-start-habits.ps1"
+    ".claude/hooks/banned-word-check.sh:.claude/hooks/banned-word-check.sh"
+    ".claude/hooks/stop-baseline-check.sh:.claude/hooks/stop-baseline-check.sh"
+    ".claude/hooks/session-start-habits.sh:.claude/hooks/session-start-habits.sh"
     ".claude/commands/scaffold.md:.claude/commands/scaffold.md"
     ".claude/commands/new-feature.md:.claude/commands/new-feature.md"
     ".claude/commands/post-merge.md:.claude/commands/post-merge.md"
@@ -83,6 +85,11 @@ for mapping in "${FILES[@]}"; do
     dst="${mapping##*:}"
     substitute "$SCAFFOLD_ROOT/$src" "$TARGET/$dst"
 done
+
+# The template settings run the PowerShell hooks. Point them at the bash versions.
+sed 's|powershell -NonInteractive -File \(.*\)\.ps1|bash \1.sh|' \
+    "$SCAFFOLD_ROOT/.claude/settings.json" > "$TARGET/.claude/settings.json"
+chmod +x "$TARGET"/.claude/hooks/*.sh
 
 # Append Claude-specific ignores to .gitignore if not already present
 GITIGNORE="$TARGET/.gitignore"

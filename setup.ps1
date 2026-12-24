@@ -59,12 +59,9 @@ function Copy-AndSubstitute([string]$Src, [string]$Dst) {
 
 $fileMappings = @{
     "CLAUDE.md"                                          = "CLAUDE.md"
-    ".claudeignore"                                      = ".claudeignore"
     ".claude\settings.json"                              = ".claude\settings.json"
-    ".claude\hooks\post-compact-reinject.ps1"            = ".claude\hooks\post-compact-reinject.ps1"
     ".claude\hooks\banned-word-check.ps1"                = ".claude\hooks\banned-word-check.ps1"
     ".claude\hooks\stop-baseline-check.ps1"              = ".claude\hooks\stop-baseline-check.ps1"
-    ".claude\hooks\permission-request-router.ps1"        = ".claude\hooks\permission-request-router.ps1"
     ".claude\hooks\session-start-habits.ps1"             = ".claude\hooks\session-start-habits.ps1"
     ".claude\commands\scaffold.md"                       = ".claude\commands\scaffold.md"
     ".claude\commands\new-feature.md"                    = ".claude\commands\new-feature.md"

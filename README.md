@@ -12,7 +12,7 @@
 
 ## What is this?
 
-Setting up Claude Code well takes time. You need hooks to guard context across compaction, a CLAUDE.md that doesn't balloon past 100 lines, slash commands for repeatable workflows, sub-agents for verification and security review, and a hardened GitHub PR assistant. **claude-code-scaffold** is a GitHub template repo that wires all of it up in one interactive `/scaffold` command inside Claude Code.
+Setting up Claude Code well takes time. You need permission rules that stop risky commands, a CLAUDE.md that doesn't balloon past 100 lines, slash commands for repeatable workflows, sub-agents for verification and security review, and a hardened GitHub PR assistant. **claude-code-scaffold** is a GitHub template repo that wires all of it up in one interactive `/scaffold` command inside Claude Code.
 
 → **[Live site and docs →](https://pateljatin.github.io/claude-code-scaffold/)**
 
@@ -55,7 +55,7 @@ Run `/scaffold` inside Claude Code. It asks five questions one at a time:
 4. Primary stack
 5. GitHub username
 
-Then it substitutes every placeholder across every template file, creates `.claude/context.md` for the post-compact hook, and offers to run `gh repo create`.
+Then it substitutes every placeholder across every template file, switches the hooks to their bash versions on Mac and Linux, and offers to run `gh repo create`.
 
 ---
 
@@ -63,13 +63,12 @@ Then it substitutes every placeholder across every template file, creates `.clau
 
 ```
 .claude/
-  settings.json                hooks wired, autoCompact, effortLevel, env vars
+  settings.json                hooks wired, ask and deny rules, autoCompact, effortLevel
   hooks/
-    post-compact-reinject.ps1  restores context after compaction
-    banned-word-check.ps1      blocks banned words on PreToolUse
-    stop-baseline-check.ps1    scans for TODO/FIXME on Stop
-    permission-request-router.ps1  auto-allow read-only, block dangerous patterns
-    session-start-habits.ps1   prints habits reminder on first prompt
+    banned-word-check          blocks banned words in Write and Edit
+    stop-baseline-check        warns about TODO/FIXME on Stop
+    session-start-habits       adds a habits reminder on the first prompt
+                               (each has a .ps1 and a .sh version)
   commands/
     scaffold.md                interactive setup (this command)
     new-feature.md             plan before coding
@@ -82,7 +81,6 @@ Then it substitutes every placeholder across every template file, creates `.clau
     test-writer.md             write tests for uncovered code
 
 CLAUDE.md                      under 100 lines, loads docs via @import
-.claudeignore                  standard exclusions
 .gitignore                     tracks commands/agents/hooks, ignores local state
 
 docs/claude/
@@ -105,16 +103,22 @@ site/
 ## Hook architecture
 
 ```
-UserPromptSubmit     PreToolUse         PostCompact          Stop
-      |                  |                   |                 |
-session-start-     banned-word-      post-compact-      stop-baseline-
-habits.ps1         check.ps1         reinject.ps1       check.ps1
-
-PermissionRequest
-      |
-permission-request-
-router.ps1
+UserPromptSubmit     PreToolUse (Write|Edit)     Stop
+      |                  |                         |
+session-start-     banned-word-              stop-baseline-
+habits             check                     check
 ```
+
+`setup.ps1` installs the PowerShell versions, and `setup.sh` installs the bash versions. Neither needs anything beyond git.
+
+## Permission rules
+
+Risky commands are handled by rules in `.claude/settings.json`, not by a hook:
+
+- **Ask first:** recursive deletes, force pushes, hard resets, `git clean`, branch deletes, and SQL drops
+- **Never read:** `.env` files, private keys, and `secrets/`
+
+The rules match the command as Claude writes it, so treat them as a guard rail and not a security boundary.
 
 ---
 
@@ -139,7 +143,8 @@ Pin `anthropics/claude-code-action` to a commit SHA from its [releases page](htt
 - Fill in `docs/claude/*.md` with your project's actual context
 - Add hooks to `.claude/hooks/` for project-specific guards
 - Add commands to `.claude/commands/` for recurring workflows
-- Extend the banned word list in `banned-word-check.ps1`
+- Extend the banned word list in `banned-word-check.ps1` or `banned-word-check.sh`
+- Adjust the ask and deny rules in `.claude/settings.json`
 
 ---
 

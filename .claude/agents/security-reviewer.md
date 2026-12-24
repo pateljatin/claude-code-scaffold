@@ -1,7 +1,7 @@
 ---
 name: security-reviewer
 description: Reviews code changes for security vulnerabilities before merge
-model: claude-sonnet-4-6
+model: sonnet
 tools:
   - Read
   - Glob

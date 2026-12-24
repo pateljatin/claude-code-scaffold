@@ -1,7 +1,7 @@
 ---
 name: verify-app
 description: Runs the app and verifies that recent changes work as expected in the browser or CLI
-model: claude-haiku-4-5-20251001
+model: haiku
 tools:
   - Bash
   - Read
