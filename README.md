@@ -132,7 +132,7 @@ Add `@.claude` in any PR comment to trigger Claude. Hardening built in:
 - High-risk paths (workflows, lockfiles) excluded in the prompt
 - `actions/checkout` pinned to a commit SHA
 
-**Required:** the workflow signs in with your Claude subscription. Run `claude setup-token`, then `gh secret set CLAUDE_CODE_OAUTH_TOKEN` and paste the token when asked.
+**Required:** the workflow signs in with your Claude subscription. Run `claude setup-token`, then `gh secret set CLAUDE_CODE_OAUTH_TOKEN` and paste the token when asked. The token lasts one year.
 
 Pin `anthropics/claude-code-action` to a commit SHA from its [releases page](https://github.com/anthropics/claude-code-action/releases) before using in production.
 
